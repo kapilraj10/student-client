@@ -1,0 +1,53 @@
+.flex {
+  display: flex;
+  min-height: 100vh; /* Full height layout */
+}
+
+.teacher-student-content {
+  flex: 1;
+  padding: 2rem;
+  margin-left: 250px; /* Same width as sidebar */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center content horizontally */
+}
+
+.student-area {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.student-actions {
+  margin-top: 2rem;
+}
+
+.student-actions h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 1rem;
+}
+
+.student-actions ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.student-actions ul li {
+  margin-bottom: 0.5rem;
+}
+
+.student-actions ul li a {
+  color: #319795; /* Tailwind teal-600 */
+  text-decoration: none;
+}
+
+.student-actions ul li a:hover {
+  text-decoration: underline;
+}

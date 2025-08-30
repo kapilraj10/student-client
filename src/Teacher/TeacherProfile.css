@@ -1,0 +1,178 @@
+/* GLOBAL/ROOT STYLES - IMPORTANT FOR FIXED SIDEBAR LAYOUT */
+html, body, #root { /* Assuming your React app mounts to a div with id="root" */
+    height: 100%; /* Ensure full height for layout */
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Prevent native html/body scroll. Main content will scroll. */
+    box-sizing: border-box;
+}
+
+/* Base layout for the page.
+   This will contain the fixed sidebar and the scrollable main content area. */
+.profile-page-layout {
+    display: flex;
+    height: 100vh; /* Make this take full viewport height */
+    width: 100vw; /* Make this take full viewport width */
+    background-color: #f3f4f6; /* Consistent background */
+    box-sizing: border-box;
+    overflow: hidden; /* Important: Prevents this container from generating scrollbars */
+}
+
+/* Assume TeacherSidebar is positioned absolutely or fixed.
+   You might need to adjust this based on your TeacherSidebar.css.
+   Let's add a temporary visual cue for the sidebar to confirm its presence/width. */
+/* If TeacherSidebar has its own CSS, ensure it has:
+   .teacher-sidebar {
+       position: fixed; // or absolute
+       top: 0;
+       left: 0;
+       height: 100%;
+       width: 250px; // Make sure this width is consistent
+       background-color: #334155; // Example sidebar background
+       z-index: 1000; // Ensure it's on top
+       box-shadow: 2px 0 5px rgba(0,0,0,0.2); // Add shadow to see its edge clearly
+   }
+*/
+
+/* Styles for the main content area (where profile details appear) */
+.profile-content {
+    /* Instead of margin-left, we'll try padding or flex-basis combined with content shifting */
+    flex-grow: 1; /* Allow it to grow and fill remaining space */
+    flex-shrink: 0; /* Prevents it from shrinking below its content */
+    flex-basis: auto; /* Default basis */
+
+    /* This is the key for a fixed sidebar: content starts AFTER the sidebar */
+    margin-left: 250px; /* Pushes content past the sidebar's width */
+    
+    padding: 20px; /* Consistent padding */
+    box-sizing: border-box;
+    
+    background-color: white; /* Visual aid: content area should be white */
+    
+    /* Allow content area to scroll vertically if needed */
+    overflow-y: auto; 
+    overflow-x: hidden; /* Prevent horizontal scroll on this specific content area */
+
+    /* Smooth transition for margin-left if sidebar changes visibility/width */
+    transition: margin-left 0.3s ease;
+}
+
+.profile-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center; /* Default to center for small screens */
+    color: #1f2937;
+}
+
+.profile-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    max-width: 700px; /* Limit card width for better aesthetics */
+    margin-left: auto; /* Center the card horizontally within its available space */
+    margin-right: auto;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-icon {
+    margin-right: 10px;
+    font-size: 24px;
+    color: #3f51b5;
+}
+
+.profile-description {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.profile-info {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.info-label {
+    font-weight: bold;
+    color: #333;
+    margin-right: 5px;
+}
+
+.profile-info-icon {
+    margin-left: 5px;
+    color: #3f51b5;
+}
+
+.info-value{
+    display: inline;
+    word-wrap: break-word;
+}
+
+/* LOADING AND ERROR STYLES */
+.loading-container, .error-container, .no-data-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    font-size: 1.2rem;
+    color: #6b7280;
+    text-align: center;
+    flex-grow: 1;
+}
+.error-container {
+    color: #ef4444;
+}
+
+/* Media query for screens wider than 768px (medium screens and up) */
+@media (min-width: 768px) {
+    /* No significant changes here for profile-content as it's already defined */
+    .profile-content {
+        /* Redundant, but harmless, as it's already set above */
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .profile-title {
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .profile-card {
+        padding: 30px;
+    }
+}
+
+/* Media query for screens smaller than 768px (sidebar collapses/disappears) */
+@media (max-width: 767px) { /* Changed from 576px to align with sidebar breakpoint */
+    .profile-page-layout {
+        flex-direction: column; /* Ensure column layout */
+    }
+    .profile-content {
+        margin-left: 0; /* Remove margin-left when sidebar is not fixed/visible */
+        padding: 15px; /* Adjust padding for smaller screens */
+    }
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .profile-icon {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    .profile-description {
+        margin-bottom: 0;
+    }
+    .profile-info {
+        font-size: 14px;
+    }
+    .profile-card {
+        padding: 15px;
+    }
+}

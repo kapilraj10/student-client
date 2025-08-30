@@ -1,0 +1,53 @@
+.flex {
+  display: flex;
+  min-height: 100vh; /* Full screen height */
+}
+
+.teacher-notice-content {
+  flex: 1;
+  padding: 2rem;
+  margin-left: 250px; /* Match sidebar width */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.notice-area {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.notice-actions {
+  margin-top: 2rem;
+}
+
+.notice-actions h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 1rem;
+}
+
+.notice-actions ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.notice-actions ul li {
+  margin-bottom: 0.5rem;
+}
+
+.notice-actions ul li a {
+  color: #e53e3e; /* Tailwind red-600 */
+  text-decoration: none;
+}
+
+.notice-actions ul li a:hover {
+  text-decoration: underline;
+}

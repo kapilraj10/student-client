@@ -1,0 +1,168 @@
+/* StudentProfile.css */
+
+.profile-page-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f8;
+  width: 600%;
+}
+
+/* Sidebar Styles */
+.profile-page-layout > div:first-child { /* StudentSidebar */
+  width: 280px; /* Slightly wider sidebar for better readability */
+  background-color: #303f9f;
+  color: white;
+  /* Add transition for smoother mobile toggle if you implement one */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Profile Content Area */
+.profile-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Align items from the top on smaller screens */
+  align-items: center; /* Center horizontally */
+  padding: 30px;
+  max-width: 1200px;
+  margin: 20px auto; /* Add some top/bottom margin for spacing */
+}
+
+.profile-title {
+  font-size: 2.2em; /* Slightly smaller title for better fit */
+  color: #333;
+  margin-bottom: 25px;
+  text-align: center;
+  width: 100%; /* Ensure title doesn't overflow */
+}
+
+.profile-card {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+  width: 95%; /* Take more width by default */
+  max-width: 600px;
+}
+
+.profile-info {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.info-label {
+  font-weight: bold;
+  color: #555;
+  margin-right: 8px;
+  display: inline-block; /* Allows label and value on the same line */
+  width: 80px; /* Adjust label width for alignment */
+}
+
+.profile-info p {
+  margin-bottom: 10px;
+  font-size: 1em;
+  color: #333;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  font-size: 1.1em;
+  color: #777;
+}
+
+/* --- Responsive Adjustments --- */
+
+/* For tablets and larger phones (max-width: 992px) */
+@media (max-width: 992px) {
+  .profile-page-layout {
+    flex-direction: column; /* Stack sidebar and content */
+  }
+
+  .profile-page-layout > div:first-child { /* Sidebar becomes top/prominent section */
+    width: 100%;
+    min-height: auto;
+    padding: 15px;
+    text-align: center; /* Center sidebar items if it becomes a top bar */
+    box-sizing: border-box; /* Prevent padding from increasing width */
+  }
+
+  .profile-content {
+    padding: 20px;
+    margin: 10px auto; /* Reduced margins */
+    align-items: center; /* Keep content centered */
+  }
+
+  .profile-title {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+
+  .profile-card {
+    width: 98%; /* Take up more width */
+    max-width: none; /* Remove max-width for better flow */
+  }
+
+  .info-label {
+    width: auto; /* Adjust label width */
+    display: block; /* Stack label and value on smaller screens if needed */
+    margin-bottom: 5px;
+  }
+
+  .profile-info p {
+    font-size: 1em;
+  }
+}
+
+/* For smaller mobile devices (max-width: 576px) */
+@media (max-width: 576px) {
+  .profile-title {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+  }
+
+  .profile-card {
+    padding: 15px;
+  }
+
+  .profile-info p {
+    font-size: 0.95em;
+  }
+}
+
+/* Landscape orientation for phones (adjust breakpoint if needed) */
+@media (max-height: 400px) and (max-width: 992px) {
+  .profile-page-layout {
+    flex-direction: row; /* Try to keep sidebar and content side-by-side if space allows */
+  }
+
+  .profile-page-layout > div:first-child {
+    width: 150px; /* Smaller sidebar in landscape */
+    text-align: left;
+    padding: 10px;
+  }
+
+  .profile-content {
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .profile-title {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+  }
+
+  .profile-card {
+    padding: 10px;
+  }
+
+  .info-label {
+    width: 60px;
+  }
+
+  .profile-info p {
+    font-size: 0.9em;
+  }
+}

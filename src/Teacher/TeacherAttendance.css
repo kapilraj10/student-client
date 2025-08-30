@@ -1,0 +1,699 @@
+/* Base Styles - Copy from StudentList.css */
+:root {
+    --primary-color: #4361ee;
+    --primary-hover: #3a56d4;
+    --text-color: #2b2d42;
+    --text-light: #8d99ae;
+    --bg-color: #ffffff;
+    --sidebar-bg: #2b2d42;
+    --sidebar-text: #ffffff;
+    --border-color: #e9ecef;
+    --success-color: #4cc9f0; /* Used for Present */
+    --warning-color: #f8961e; /* Used for Late */
+    --danger-color: #f94144; /* Used for Absent */
+    --edit-color: #4caf50;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --transition: all 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* Admin Layout - Copy from StudentList.css */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    background-color: #f0f2f5; /* A slightly off-white background for the overall layout */
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    margin-left: 250px;
+    transition: margin-left 0.3s ease;
+    width: calc(100% - 250px);
+    overflow-y: auto; /* Allow scrolling on main content if it overflows */
+}
+
+/* Mobile Header - Copy from StudentList.css */
+.mobile-header {
+    display: none;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    margin-right: 1rem;
+    color: var(--text-color);
+    cursor: pointer;
+    display: none;
+}
+
+/* Header Section - Copy from StudentList.css */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header-section h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.controls-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Search Container - Copy from StudentList.css */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 250px; /* Adjusted max-width for search input */
+}
+
+.search-container input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    background-color: var(--bg-color); /* Use white for input background */
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.search-container input::placeholder {
+    color: var(--text-light); /* Placeholder color */
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+/* Date Picker Button (Similar to Filter Button) */
+.date-picker-container {
+    position: relative;
+}
+
+.date-picker-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color); /* Original primary color */
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm); /* Added shadow for depth */
+}
+
+.date-picker-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.date-picker-btn .chevron {
+    margin-left: 0.5rem; /* Space the chevron out a bit */
+}
+
+.calendar-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0; /* Align to the right */
+    z-index: 100;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    box-shadow: var(--shadow-md); /* Stronger shadow for dropdown */
+    margin-top: 0.5rem;
+}
+
+.calendar-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: inherit; /* Inherit font from body */
+    font-size: 0.875rem;
+    color: var(--text-color);
+}
+
+/* Attendance List Container (Similar to Student List Container) */
+.attendance-list-container {
+    background-color: var(--bg-color); /* Changed to white background */
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    margin: 0 auto;
+    display: flex; /* Use flexbox for inner layout */
+    flex-direction: column; /* Stack children vertically */
+    gap: 1.5rem; /* Consistent spacing between sections */
+}
+
+/* Grade Selection - Copy from StudentList.css */
+.grade-selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 0; /* Removed bottom margin as container gap handles it */
+    padding-bottom: 1.5rem; /* Padding for the line */
+    border-bottom: 1px solid var(--border-color); /* Add a subtle line below grade selection */
+}
+
+.grade-button {
+    background-color: #e6e6e6; /* Lighter grey for inactive */
+    color: var(--text-color);
+    border: none;
+    padding: 8px 16px; /* Slightly adjusted padding */
+    border-radius: var(--radius-md); /* Match other button radii */
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, box-shadow 0.2s;
+    font-weight: 500;
+}
+
+.grade-button:hover {
+    background-color: #dcdcdc; /* Darker grey on hover */
+}
+
+.active-grade-button {
+    background-color: var(--primary-color); /* Primary color for active */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, box-shadow 0.2s;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm); /* Add shadow to active button */
+}
+
+/* Table Styles - Copy from StudentList.css with modifications for attendance */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 0; /* Removed bottom margin as container gap handles it */
+    border-radius: 8px; /* Applied to the container for better visual */
+    box-shadow: none; /* No shadow on the container, table will have it */
+}
+
+.table-wrapper {
+    width: 100%;
+    max-height: calc(100vh - 400px); /* **ADJUSTED: Increased available height for scrolling** */
+    overflow-y: auto; /* Enable vertical scrolling */
+    background-color: var(--bg-color); /* White background for the table itself */
+    border-radius: var(--radius-md); /* Match container border-radius */
+    box-shadow: var(--shadow-sm); /* Add shadow to the table for separation */
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px; /* Increased min-width to accommodate attendance controls */
+}
+
+.table-wrapper thead {
+    position: sticky;
+    top: 0;
+    background-color: #f5f7fa; /* Lighter header background */
+    z-index: 10;
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.05); /* Lighter shadow for sticky header */
+}
+
+.table-wrapper th,
+.table-wrapper td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.table-wrapper th {
+    font-weight: 600;
+    color: var(--text-light); /* Lighter color for header text */
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    white-space: nowrap;
+}
+
+.table-wrapper tbody tr {
+    background-color: var(--bg-color); /* Ensure row background is white */
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.1s ease;
+}
+
+.table-wrapper tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table-wrapper tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.table-wrapper td {
+    font-size: 0.875rem;
+    color: var(--text-color);
+}
+
+
+/* Specific ID column width */
+.table-wrapper th:first-child,
+.table-wrapper td:first-child {
+    width: 50px; /* Small fixed width for ID */
+    text-align: center;
+}
+
+/* Student name column for better appearance */
+.table-wrapper th:nth-child(2),
+.table-wrapper td:nth-child(2) {
+    min-width: 150px; /* Ensure name column is wide enough */
+}
+
+/* Grade column */
+.table-wrapper th:nth-child(3),
+.table-wrapper td:nth-child(3) {
+    width: 100px; /* Fixed width for grade */
+    white-space: nowrap;
+}
+
+
+.sort-icon {
+    margin-left: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle; /* Align icon better with text */
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Attendance Controls */
+.attendance-controls {
+    display: flex;
+    gap: 10px; /* Space between options */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: flex-start; /* Align radio buttons to the start */
+    /* Ensure radio buttons are aligned in a single row unless wrapped */
+    align-items: center;
+}
+
+.attendance-option {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    font-size: 0.875rem;
+    border: 1px solid var(--border-color);
+    flex-grow: 1; /* Allow options to grow and fill space */
+    justify-content: center; /* Center the text within the option */
+}
+
+.attendance-option input[type="radio"] {
+    margin-right: 5px;
+    cursor: pointer;
+    accent-color: var(--primary-color); /* Style the native radio button */
+}
+
+/* Active states for attendance options */
+/* Ensure text color is consistently white for active states */
+.active-present {
+    background-color: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+}
+
+.active-absent {
+    background-color: var(--danger-color);
+    color: white;
+    border-color: var(--danger-color);
+}
+
+.active-late {
+    background-color: var(--warning-color);
+    color: white;
+    border-color: var(--warning-color);
+}
+
+/* Save Attendance Button */
+.save-attendance-button {
+    display: block; /* Make it a block element to center */
+    width: fit-content; /* Fit content width */
+    margin: 0.5rem auto 0.5rem auto; /* Adjusted margins for better spacing within the container */
+    padding: 0.75rem 2rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.save-attendance-button:hover {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.save-attendance-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+/* Attendance Summary */
+.attendance-summary {
+    background-color: var(--bg-color); /* White background */
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    margin-top: 0; /* Removed top margin as container gap handles it */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsive grid for summary items */
+    gap: 1rem;
+}
+
+.attendance-summary p {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Optional: Add colored dots/icons to summary */
+.attendance-summary p:nth-child(1)::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--success-color);
+}
+.attendance-summary p:nth-child(2)::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--danger-color);
+}
+.attendance-summary p:nth-child(3)::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--warning-color);
+}
+.attendance-summary p:nth-child(4)::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--text-light); /* Or a neutral color */
+}
+
+
+/* No Results - Copy from StudentList.css */
+.no-results td {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* Pagination - Copy from StudentList.css */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0; /* Removed top margin as container gap handles it */
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color); /* Add a separator line */
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pagination-arrow {
+    background: none;
+    border: 1px solid var(--border-color); /* Add a border to arrows */
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination-arrow:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.pagination-arrow:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-number {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+.pagination-number:hover:not(.active) {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.pagination-number.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.pagination-info {
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
+
+
+/* Responsive Styles - Copy from StudentList.css and adjust as needed */
+@media (max-width: 992px) {
+    .main-content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .main-content.menu-open {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+    }
+
+    .mobile-header {
+        display: flex;
+        justify-content: space-between; /* Space between toggle and title */
+        align-items: center;
+    }
+
+    .mobile-header h2 {
+        display: block; /* Show title on mobile header */
+        font-size: 1.25rem; /* Adjust title size */
+        margin: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .header-section {
+        flex-direction: column; /* Stack header items vertically */
+        align-items: stretch; /* Stretch to full width */
+    }
+
+    .header-section h2 {
+        display: none; /* Hide main H2 when mobile header is active */
+    }
+
+    .controls-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem; /* Slightly reduced gap */
+    }
+
+    .search-container {
+        max-width: 100%;
+    }
+
+    .date-picker-btn {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .attendance-list-container {
+        border-radius: 0;
+        box-shadow: none;
+        padding: 1rem 0.5rem; /* Reduced horizontal padding for smaller screens */
+        gap: 1rem; /* Adjust gap for smaller screens */
+    }
+
+    .grade-selection {
+        justify-content: center; /* Center grade buttons */
+        padding-bottom: 1rem;
+    }
+
+    .table-wrapper {
+        border-radius: 0; /* Remove border-radius on mobile if container has none */
+        box-shadow: none; /* Remove shadow on mobile for table wrapper */
+        max-height: calc(100vh - 250px); /* Adjust max height for smaller screens */
+    }
+
+    th, td {
+        padding: 0.75rem 0.5rem; /* Reduced padding */
+        font-size: 0.8rem;
+    }
+
+    .table-wrapper th:nth-child(2),
+    .table-wrapper td:nth-child(2) {
+        min-width: 120px; /* Reduce min-width for name on mobile */
+    }
+
+    .table-wrapper th:nth-child(3),
+    .table-wrapper td:nth-child(3) {
+        width: 80px; /* Adjust grade width */
+    }
+
+    .attendance-controls {
+        flex-direction: column; /* Stack attendance options vertically */
+        gap: 5px; /* Reduce gap */
+    }
+
+    .attendance-option {
+        justify-content: center; /* Center text in stacked options */
+        padding: 6px 10px; /* Smaller padding */
+        font-size: 0.8rem;
+    }
+
+    .save-attendance-button {
+        width: 90%; /* Make button wider on mobile */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .attendance-summary {
+        grid-template-columns: 1fr; /* Stack summary items on mobile */
+        padding: 1rem;
+        margin-top: 0; /* Handled by container gap */
+    }
+
+    .pagination {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        padding-top: 0.75rem;
+    }
+
+    .pagination-info {
+        order: -1;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .calendar-dropdown {
+        width: 90%; /* Adjust width for very small screens */
+        left: 5%;
+        right: 5%;
+    }
+    .date-picker-btn {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .search-container {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

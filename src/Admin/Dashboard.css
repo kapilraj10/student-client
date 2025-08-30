@@ -1,0 +1,395 @@
+/* Wrapper + Layout */
+.dashboard-wrapper {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%;
+  /* Removed the bad margin-right that was cutting your page */
+  /* margin-right: 400px; */
+}
+
+.mobile-menu-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  background: #27374D;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: none;
+}
+
+.main-content {
+  background: linear-gradient(135deg, #f5f7fa 0%, #294f75 100%);
+  padding: 20px;
+  min-height: 100vh;
+  height: 100vh;                 /* ensures scroll container height */
+  overflow: auto;                /* vertical scrollbar appears if needed */
+  transition: margin-left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.desktop-view {
+  margin-left: 250px;            /* space for sidebar on desktop */
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+  width: 100%;
+}
+
+.welcome-message {
+  color: #333;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.dashboard-subtitle {
+  color: #23303f;
+  margin: 4px 0 0;
+}
+
+.right-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Calendar */
+.calendar-container { position: relative; }
+
+.react-calendar {
+  background: linear-gradient(135deg, #2c384b 0%, #2363a3 100%);
+  border-radius: 8px;
+  border: 1px solid #dabbbb;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: #fff;
+}
+
+.custom-calendar-display {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  color: #333;
+  min-width: 200px;
+}
+
+.calendar-icon { margin-right: 8px; color: #5e4b8b; }
+
+.calendar-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  margin-top: 5px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 10px;
+}
+
+/* Notifications */
+.bell-wrapper {
+  position: relative;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgb(24, 20, 20);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.notification-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff4757;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 15px;
+  z-index: 1000;
+  margin-top: 10px;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.notification-header h4 { margin: 0; color: #333; }
+
+.notification-item { padding: 10px 0; border-bottom: 1px solid #eee; }
+.notification-item:last-child { border-bottom: none; }
+
+.notification-title {
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.notification-title-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.priority-urgent { color: #ff7043; }
+.priority-high { color: #ffd166; }
+.priority-normal { color: #6c757d; }
+
+.notification-text { color: #666; margin: 0; }
+
+/* User */
+.avatar-wrapper { position: relative; cursor: pointer; }
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #5e4b8b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 200px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 15px;
+  z-index: 1000;
+  margin-top: 10px;
+}
+
+.user-info { display: flex; align-items: center; margin-bottom: 10px; }
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #5e4b8b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.user-name { margin: 0; font-weight: 600; color: #333; }
+.user-role { margin: 0; font-size: 12px; color: #666; }
+
+.dropdown-divider { height: 1px; background: #eee; margin: 10px 0; }
+
+.dropdown-item {
+  display: block;
+  padding: 8px 0;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.dropdown-item:hover { color: #5e4b8b; }
+
+/* Metrics */
+.metrics-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;           /* allow wrap so nothing is cut */
+  width: 100%;
+}
+
+.metric-box {
+  background: white;
+  color: #333;
+  padding: 15px;
+  border-radius: 8px;
+  flex: 1 1 220px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  min-width: 180px;
+}
+
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+}
+
+.metric-icon.present { background: #d4edda; color: #28a745; }
+.metric-icon.absent { background: #f8d7da; color: #dc3545; }
+.metric-icon.late { background: #fff3cd; color: #FF9800; }
+
+.metric-box h3 { margin: 5px 0 0; font-size: 24px; }
+
+/* Grid rows */
+.content-grid {
+  display: flex;
+  flex-wrap: wrap;               /* KEY: make wide rows wrap instead of overflow */
+  gap: 15px;
+  width: 100%;
+}
+
+/* Chart cards */
+.chart-box {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  flex: 1 1 520px;               /* prefer two charts side-by-side; wraps if narrow */
+  min-width: 320px;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.chart-header h3 { color: #333; font-weight: 600; margin: 0; }
+.chart-date { color: #666; font-size: 12px; }
+
+.chart-container { width: 100%; height: 300px; }
+
+/* Info cards (dark) */
+.info-box {
+  background: linear-gradient(135deg, #2c384b 0%, #2363a3 100%);
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  flex: 1 1 320px;               /* wrap nicely and avoid overflow */
+  min-width: 260px;
+}
+
+/* Make all text inside dark cards readable */
+.info-box,
+.info-box * {
+  color: #f7fafc;                /* light text for visibility on dark gradient */
+}
+
+.time-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.current-time { font-size: 22px; font-weight: 700; margin: 0; }
+.realtime-insight { font-size: 12px; margin: 0; opacity: 0.9; }
+.today-date { font-size: 12px; text-align: center; margin: 0; opacity: 0.9; }
+
+.notification-title { font-size: 14px; margin-bottom: 10px; font-weight: 700; }
+.notification-text { font-size: 12px; margin-bottom: 5px; opacity: 0.9; }
+.read-more-link { font-size: 12px; text-decoration: underline; }
+
+/* Attendance summary inside dark card */
+.attendance-summary h3 { margin-top: 0; }
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.summary-stat {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.stat-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+.stat-label {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* Events block (dark card) */
+.event-item { display: flex; align-items: center; gap: 10px; }
+.event-date {
+  background: rgba(255,255,255,0.12);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.event-title { font-weight: 700; }
+.event-desc { font-size: 12px; opacity: 0.95; }
+
+/* Empty states */
+.no-data-message {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  height: 100%;
+}
+.no-data-icon { font-size: 18px; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .mobile-menu-button { display: block; }
+
+  .dashboard-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .right-header { width: 100%; justify-content: space-between; }
+  .custom-calendar-display { min-width: 160px; }
+  .notification-dropdown { width: 250px; right: -100px; }
+  .chart-container { height: 250px; }
+}
+
+/* Large screens */
+@media (min-width: 992px) {
+  /* Already wrapping with flex; no extra rules needed here.
+     Keeping for future extension if you want fixed columns. */
+}
